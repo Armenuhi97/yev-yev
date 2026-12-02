@@ -18,6 +18,7 @@ export function createForm(fb, extra: string = ''): FormGroup {
         ['isFree' + extra]: [false],
         ['isExtra' + extra]: [false],
         ['userId' + extra]: [null],
+        ['zone' + extra]: [null],
 
     });
     if (extra) {

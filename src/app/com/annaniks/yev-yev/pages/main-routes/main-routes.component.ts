@@ -1,4 +1,5 @@
 import { DatePipe } from '@angular/common';
+import { ZonesService } from '../../core/services/zones.service';
 import { Component } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -490,6 +491,16 @@ export class MainRoutesComponent {
     // this.checkSubrouteAddress(bool);
   }
 
+  /** True for the first row of a new zone group (draws a separator line). */
+  public isFirstOfZone(index: number): boolean {
+    if (index === 0) {
+      return false;
+    }
+    const current = this.userInfo[index] && this.userInfo[index].zone_details;
+    const previous = this.userInfo[index - 1] && this.userInfo[index - 1].zone_details;
+    return (current ? current.id : null) !== (previous ? previous.id : null);
+  }
+
   public checkAddress(moderator) {
     if (moderator.order && moderator.order.is_extra_order) {
       return `${moderator.order.start_address} -> ${moderator.order.end_address}`
@@ -616,17 +627,22 @@ export class MainRoutesComponent {
     if (this.isEditing) {
       const formValue = this.validateForm.get('firstForm').value;
       const date = this._formatDate(formValue.time, formValue.date);
+      const editedOrder = this.userInfo[this.editIndex];
+      // Keep the app's coordinates unless the moderator changed the address text
+      const keepStart = editedOrder && formValue.startPointAddress === editedOrder.start_address;
+      const keepEnd = editedOrder && formValue.endPointAddress === editedOrder.end_address;
       const editResponse = {
         comment: formValue.comment,
         sub_route: this.subRouteInfo.id,
         date,
         person_count: formValue.personCount,
         start_address: formValue.startPointAddress,
-        start_langitude: '',
-        start_latitude: '',
+        start_langitude: keepStart ? editedOrder.start_langitude || '' : '',
+        start_latitude: keepStart ? editedOrder.start_latitude || '' : '',
         end_address: formValue.endPointAddress,
-        end_langitude: '',
-        end_latitude: '',
+        end_langitude: keepEnd ? editedOrder.end_langitude || '' : '',
+        end_latitude: keepEnd ? editedOrder.end_latitude || '' : '',
+        zone: formValue.zone || null,
         is_free: this.checkIsNull(formValue.isFree),
         is_extra_order: this.checkIsNull(formValue.isExtra),
         user: formValue.userId ? formValue.userId : null,
@@ -726,6 +742,7 @@ export class MainRoutesComponent {
                 is_in_approved_orders: val.is_in_approved_orders, isSelect, isDisabled: false
               });
             });
+            data = ZonesService.sortByZone(data);
             this.fullUserInfo = data;
             this.userInfo = data;
             if (isChange) {
@@ -896,7 +913,8 @@ export class MainRoutesComponent {
       time: this.selectedTime,
       isFree: info.is_free,
       isExtra: info.is_extra_order,
-      userId: info.user
+      userId: info.user,
+      zone: info.zone || null
     });
     if (moderator.is_in_approved_orders || this.timeItem.isDisabled
     ) {

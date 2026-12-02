@@ -192,3 +192,34 @@
     padding: 6px 4px;
     background-color: rgb(255, 255, 144) !important;
 }
+
+// Zone grouping in the order modal
+tr.zone-first > td {
+    border-top: 3px solid rgba(0, 0, 0, 0.25) !important;
+}
+.zone-label {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 4px;
+    padding: 1px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+}
+.zone-label--none {
+    font-weight: 400;
+    color: #8c8c8c;
+}
+.zone-dot {
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+}
+// keep the zone color on hover (ant-table paints hovered cells grey)
+tr[style*="background-color"]:hover > td {
+    background: rgba(0, 0, 0, 0.04) !important;
+}

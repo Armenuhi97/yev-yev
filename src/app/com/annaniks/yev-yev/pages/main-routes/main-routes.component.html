@@ -123,6 +123,8 @@
                     </thead>
                     <tbody>
                       <tr *ngFor="let moderator of userInfo; let ind = index"
+                        [style.background-color]="moderator?.zone_details?.color"
+                        [class.zone-first]="isFirstOfZone(ind)"
                         [ngClass]="{ 'red': moderator.canceled_by_client && moderator.canceled_by_moderator, 'purple': moderator.canceled_by_moderator && !moderator.canceled_by_client}">
                         <!-- <div *ngIf = 'moderator?.status==="canceled"' class="red"> -->
 
@@ -153,6 +155,11 @@
                               checkAddress(moderator) == 'Հասցե չկա'
                             ">
                             {{ checkAddress(moderator) }}</span>
+                          <div class="zone-label" *ngIf="moderator?.zone_details as zone"
+                            [title]="zone.source == 'manual' ? 'Ընտրված է ձեռքով' : zone.source == 'map' ? 'Որոշված է քարտեզով' : 'Որոշված է հասցեի տեքստով'">
+                            <span class="zone-dot" [style.background-color]="zone.color"></span>{{ zone.name_hy }}
+                          </div>
+                          <div class="zone-label zone-label--none" *ngIf="!moderator?.zone_details">Գոտին որոշված չէ</div>
                         </td>
 
                         <td>{{ getOrderType(moderator?.order_type) }}<br />

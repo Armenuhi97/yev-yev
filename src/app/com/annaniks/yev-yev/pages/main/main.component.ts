@@ -24,6 +24,7 @@ export class MainComponent {
         { title: 'Երթեր', path: '/dashboard/main-routes' },
         { title: 'Պատվերներ', path: '/dashboard/orders' },
         { title: 'Աշխատակիցներ', path: '/dashboard/moderator' },
+        { title: 'Գոտիներ', path: '/dashboard/zones' },
         { title: 'Այլ', path: '/dashboard/other-orders' },
         { title: 'star', path: '/dashboard/star' },
         { title: 'Տվյալներ', path: '/dashboard/moderator-settings' },

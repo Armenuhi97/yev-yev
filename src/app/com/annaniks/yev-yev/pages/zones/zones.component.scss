@@ -1,0 +1,180 @@
+.zones-page {
+    display: flex;
+    gap: 16px;
+    height: calc(100vh - 110px);
+    min-height: 520px;
+    padding: 12px;
+}
+
+.zones-panel {
+    width: 360px;
+    flex-shrink: 0;
+    overflow-y: auto;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+
+    h2 {
+        margin: 0 0 4px;
+        font-size: 20px;
+    }
+
+    h3 {
+        margin: 0 0 12px;
+        font-size: 16px;
+    }
+
+    label {
+        display: block;
+        margin: 10px 0 4px;
+        font-weight: 600;
+    }
+}
+
+.hint {
+    margin: 4px 0 10px;
+    font-size: 12px;
+    color: #8c8c8c;
+}
+
+.mt-12 {
+    margin-top: 12px;
+}
+
+.empty {
+    margin-top: 16px;
+    color: #8c8c8c;
+}
+
+.zone-list {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 8px;
+        border-bottom: 1px solid #f0f0f0;
+        cursor: pointer;
+
+        &:hover {
+            background: #fafafa;
+        }
+    }
+}
+
+.swatch {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.zone-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.zone-name {
+    font-weight: 600;
+}
+
+.zone-meta {
+    overflow: hidden;
+    font-size: 12px;
+    color: #8c8c8c;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    .warn {
+        color: #fa8c16;
+    }
+}
+
+.delete {
+    padding: 4px;
+    color: #ff4d4f;
+}
+
+.row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.color-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    input[type='color'] {
+        width: 44px;
+        height: 32px;
+        padding: 0;
+        border: 1px solid #d9d9d9;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+}
+
+.draw-box {
+    margin-top: 14px;
+    padding: 10px;
+    border: 1px dashed #d9d9d9;
+    border-radius: 6px;
+
+    &.active {
+        border-color: #1890ff;
+        background: #e6f7ff;
+    }
+}
+
+.draw-title {
+    font-weight: 600;
+}
+
+.draw-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.map-wrap {
+    flex: 1;
+    overflow: hidden;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+
+    &.drawing ::ng-deep .leaflet-container {
+        cursor: crosshair;
+    }
+}
+
+.map {
+    width: 100%;
+    height: 100%;
+}
+
+// Leaflet draws vertices outside Angular's view encapsulation
+::ng-deep .zone-vertex {
+    background: #fff;
+    border: 3px solid #1890ff;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.btn-icon {
+    margin-right: 4px;
+    vertical-align: -2px;
+}

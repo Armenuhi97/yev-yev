@@ -1,0 +1,102 @@
+<div class="zones-page">
+    <aside class="zones-panel">
+        <div class="panel-header">
+            <h2>Քաղաքի գոտիներ</h2>
+            <p class="hint">Պատվերները մոդալում խմբավորվում և գունավորվում են ըստ ուղևորի հասցեի գոտու։</p>
+            <nz-select class="w-100" [ngModel]="cityId" (ngModelChange)="selectCity($event)" nzShowSearch
+                nzPlaceHolder="Ընտրեք քաղաքը">
+                <nz-option *ngFor="let city of cities" [nzValue]="city.id" [nzLabel]="city.name_hy"></nz-option>
+            </nz-select>
+        </div>
+
+        <!-- Zone list -->
+        <ng-container *ngIf="!editing">
+            <button nz-button nzType="primary" nzBlock class="mt-12" (click)="newZone()" [disabled]="!cityId">
+                <svg class="btn-icon" viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><path d="M8 2a.75.75 0 0 1 .75.75v4.5h4.5a.75.75 0 0 1 0 1.5h-4.5v4.5a.75.75 0 0 1-1.5 0v-4.5h-4.5a.75.75 0 0 1 0-1.5h4.5v-4.5A.75.75 0 0 1 8 2z"/></svg> Նոր գոտի
+            </button>
+
+            <div class="empty" *ngIf="!zones.length">
+                {{ cityName }} քաղաքի համար գոտիներ դեռ չկան։
+            </div>
+
+            <ul class="zone-list">
+                <li *ngFor="let zone of zones" (click)="editZone(zone)">
+                    <span class="swatch" [style.background-color]="zone.color"></span>
+                    <div class="zone-info">
+                        <div class="zone-name">{{ zone.sort_order }}. {{ zone.name_hy }}</div>
+                        <div class="zone-meta">
+                            <span *ngIf="zone.polygon?.length >= 3">{{ zone.polygon.length }} կետ քարտեզի վրա</span>
+                            <span *ngIf="!(zone.polygon?.length >= 3)" class="warn">Սահման չկա</span>
+                            <span *ngIf="zone.keywords"> · բառեր՝ {{ zone.keywords }}</span>
+                        </div>
+                    </div>
+                    <a nz-popconfirm nzPopconfirmTitle="Ջնջե՞լ գոտին" [nzOkText]="'Այո'" [nzCancelText]="'Ոչ'"
+                        (click)="$event.stopPropagation()" (nzOnConfirm)="remove(zone)" class="delete">
+                        <svg viewBox="0 0 16 16" fill="currentColor" width="16" height="16"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/><path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/></svg>
+                    </a>
+                </li>
+            </ul>
+        </ng-container>
+
+        <!-- Zone form -->
+        <div *ngIf="editing" class="zone-form">
+            <h3>{{ editing.id ? 'Փոփոխել գոտին' : 'Նոր գոտի' }} · {{ cityName }}</h3>
+
+            <label>Անուն (հայ.) *</label>
+            <input nz-input [(ngModel)]="editing.name_hy" placeholder="օր.՝ Անի թաղամաս" />
+
+            <div class="row-2">
+                <div>
+                    <label>Անուն (ռուս.)</label>
+                    <input nz-input [(ngModel)]="editing.name_ru" />
+                </div>
+                <div>
+                    <label>Անուն (անգլ.)</label>
+                    <input nz-input [(ngModel)]="editing.name_en" />
+                </div>
+            </div>
+
+            <div class="row-2">
+                <div>
+                    <label>Գույն</label>
+                    <div class="color-row">
+                        <input type="color" [(ngModel)]="editing.color" (ngModelChange)="onColorChange()" />
+                        <span>{{ editing.color }}</span>
+                    </div>
+                </div>
+                <div>
+                    <label>Հերթականություն</label>
+                    <input nz-input type="number" min="0" [(ngModel)]="editing.sort_order" />
+                </div>
+            </div>
+
+            <label>Բանալի բառեր (ստորակետով)</label>
+            <textarea nz-input rows="2" [(ngModel)]="editing.keywords" placeholder="անի,ani,ани"></textarea>
+            <p class="hint">Օգտագործվում է, երբ պատվերը կոորդինատ չունի, միայն տեքստային հասցե։</p>
+
+            <div class="draw-box" [class.active]="isDrawing">
+                <div class="draw-title">
+                    Սահման՝ {{ editing.polygon.length }} կետ
+                </div>
+                <p class="hint" *ngIf="isDrawing">Սեղմեք քարտեզի վրա՝ կետեր ավելացնելու համար։ Կետը կարելի է քաշել, կրկնակի սեղմումով՝ ջնջել։</p>
+                <p class="hint" *ngIf="!isDrawing">Կետերը կարելի է քաշել քարտեզի վրա։</p>
+                <div class="draw-actions">
+                    <button nz-button [nzType]="isDrawing ? 'primary' : 'default'" (click)="toggleDrawing()">
+                        <svg class="btn-icon" viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293l6.5-6.5z"/></svg> {{ isDrawing ? 'Նկարում եմ…' : 'Ավելացնել կետեր' }}
+                    </button>
+                    <button nz-button (click)="undoPoint()" [disabled]="!editing.polygon.length">Հետարկել</button>
+                    <button nz-button nzDanger (click)="clearPoints()" [disabled]="!editing.polygon.length">Մաքրել</button>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button nz-button (click)="cancelEdit()">Չեղարկել</button>
+                <button nz-button nzType="primary" [nzLoading]="isSaving" (click)="save()">Պահպանել</button>
+            </div>
+        </div>
+    </aside>
+
+    <div class="map-wrap" [class.drawing]="editing && isDrawing">
+        <div #mapContainer class="map"></div>
+    </div>
+</div>

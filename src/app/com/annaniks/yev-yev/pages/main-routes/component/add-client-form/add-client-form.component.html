@@ -127,6 +127,24 @@
             </nz-form-item>
         </div>
     </div>
+    <div nz-row [nzGutter]="24" *ngIf="zones.length">
+        <div nz-col [nzSpan]="12">
+            <nz-form-label class="inline-labels">Գոտի (նստելու հասցեի թաղամաս)</nz-form-label>
+            <nz-form-item>
+                <nz-form-control>
+                    <nz-select [formControlName]="'zone'+keyName" nzAllowClear
+                        nzPlaceHolder="Ավտոմատ (ըստ հասցեի)" [nzCustomTemplate]="zoneSelected">
+                        <nz-option *ngFor="let zone of zones" nzCustomContent [nzValue]="zone.id" [nzLabel]="zone.name_hy">
+                            <span class="zone-dot" [style.background-color]="zone.color"></span>{{ zone.name_hy }}
+                        </nz-option>
+                    </nz-select>
+                    <ng-template #zoneSelected let-selected>
+                        <span class="zone-dot" [style.background-color]="zoneColor(selected.nzValue)"></span>{{ selected.nzLabel }}
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+    </div>
 
     <div nz-row [nzGutter]="24" class="d-flex align-items-center justify-content-between" *ngIf="isEditing">
         <div nz-col [nzSpan]="12">

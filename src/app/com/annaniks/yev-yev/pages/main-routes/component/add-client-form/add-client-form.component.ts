@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { differenceInCalendarDays } from 'date-fns';
 import { Observable, of, Subject } from 'rxjs';
@@ -8,6 +8,7 @@ import { OrderType } from '../../../../core/models/order-type';
 import { User } from '../../../../core/models/salary';
 import { ServerResponce } from '../../../../core/models/server-reponce';
 import { MainRoutesService } from '../../main-routes.service';
+import { Zone, ZonesService } from '../../../../core/services/zones.service';
 
 @Component({
   selector: 'app-add-client-form',
@@ -17,7 +18,8 @@ import { MainRoutesService } from '../../main-routes.service';
     DatePipe
   ]
 })
-export class AddClientFormComponent implements OnInit, OnDestroy {
+export class AddClientFormComponent implements OnInit, OnChanges, OnDestroy {
+  zones: Zone[] = [];
   openTimes = [];
   today = new Date();
   phoneNumberPrefix = new FormControl('+374');
@@ -34,11 +36,31 @@ export class AddClientFormComponent implements OnInit, OnDestroy {
 
   constructor(
     private mainRoutesService: MainRoutesService,
+    private zonesService: ZonesService,
     private datePipe: DatePipe) { }
 
   ngOnInit(): void {
     this.initForm();
     this.checkForm();
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes.subRouteInfo) {
+      this.loadZones();
+    }
+  }
+
+  /** Zones of the city where the passenger's address is. */
+  private loadZones(): void {
+    const cityId = ZonesService.passengerCityId(this.subRouteInfo);
+    this.zonesService.getZones(cityId).pipe(takeUntil(this.unsubscribe$)).subscribe((zones) => {
+      this.zones = zones;
+    });
+  }
+
+  zoneColor(id: number): string {
+    const zone = this.zones.find((z) => z.id === id);
+    return zone ? zone.color : 'transparent';
   }
 
   private initForm(): void {

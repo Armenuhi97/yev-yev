@@ -1,4 +1,8 @@
+import { OrderZone } from '../services/zones.service';
+
 export interface OrdersByHours {
+    zone?: number | null;
+    zone_details?: OrderZone | null;
     canceled_by_client: boolean;
     canceled_by_moderator: boolean;
     address: string;

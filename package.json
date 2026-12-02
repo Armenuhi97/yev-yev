@@ -38,6 +38,7 @@
     "date-fns": "2.27.0",
     "hammerjs": "^2.0.8",
     "howler": "^2.2.1",
+    "leaflet": "^1.9.4",
     "moment": "^2.29.1",
     "moment-timezone": "^0.5.33",
     "ng-click-outside": "^7.0.1",

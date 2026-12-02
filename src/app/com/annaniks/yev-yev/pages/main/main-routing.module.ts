@@ -22,6 +22,7 @@ const mainRoutes: Routes = [{
                 .then(m => m.ModeratorSettingsModule)
         },
         { path: 'address', loadChildren: () => import('../address/address.module').then(m => m.AddressModule) },
+        { path: 'zones', loadChildren: () => import('../zones/zones.module').then(m => m.ZonesModule) },
 
         { path: 'driver-orders', loadChildren: () => import('../driver-orders/driver-orders.module').then(m => m.DriverOrdersModule) }
 

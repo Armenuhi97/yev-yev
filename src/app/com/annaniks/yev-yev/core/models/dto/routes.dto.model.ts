@@ -35,6 +35,7 @@ export class AddPassangerDto {
   public time: string | null;
   public status;
   public price: number;
+  public zone: number | null = null;
   constructor(keyName: string, formValue, subRouteId: number, date, price: number) {
     this.sub_route = subRouteId;
     // this.user = user;
@@ -55,6 +56,7 @@ export class AddPassangerDto {
     this.order_type = formValue['orderType' + keyName].value;
     this.time = formValue['time' + keyName].value ? formValue['time' + keyName].value : null;
     this.user = formValue['userId' + keyName].value;
+    this.zone = formValue['zone' + keyName] ? formValue['zone' + keyName].value || null : null;
     if (price) {
       this.price = price;
     }
