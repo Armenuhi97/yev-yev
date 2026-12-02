@@ -68,11 +68,13 @@ export class ZonesService {
             .map((x) => x.order);
     }
 
-    /** City of the pickup address (always the start city, e.g. Gyumri for Gyumri -> Yerevan). */
+    /** City of the passenger's own address = the non-static side (same rule as backend passenger_side). */
     static passengerCityId(subRouteInfo): number | null {
         if (!subRouteInfo) {
             return null;
         }
-        return subRouteInfo.start_point_city ? subRouteInfo.start_point_city.id : subRouteInfo.start_point;
+        const useEnd = subRouteInfo.start_point_is_static && !subRouteInfo.end_point_is_static;
+        const city = useEnd ? subRouteInfo.end_point_city : subRouteInfo.start_point_city;
+        return city ? city.id : (useEnd ? subRouteInfo.end_point : subRouteInfo.start_point);
     }
 }
